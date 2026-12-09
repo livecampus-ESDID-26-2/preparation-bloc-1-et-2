@@ -1,5 +1,6 @@
 # Guide NotebookLM — Révisions, QCM, Fiches & Podcasts (BC01 & BC02)
 
+> **Notebook prêt à l'emploi :** [Ouvrir le notebook RNCP37173 (BC01 & BC02)](https://notebook.google.com/notebook/ff4fce81-5a87-4cfd-9163-880b47ea24c8)
 > **Dossier à importer dans NotebookLM :** [`sources/`](sources/) (11 fichiers `.md` prêts à glisser-déposer d'un coup).
 
 ---

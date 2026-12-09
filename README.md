@@ -27,8 +27,7 @@ Dossier préparé dans le cadre du cursus **ESDI**, à partir de la **fiche offi
 | **11** | [`11-lexique-technique.md`](11-lexique-technique.md) | **Lexique technique complet** (tous les mots clés, acronymes, normes, lois et outils avec définitions et exemples) |
 | **12** | [`12-cours-de-reference/`](12-cours-de-reference/) | **Cours complets intégrés** (100 % autonome : Audit, EBIOS RM, Stratégie SI, Législation, Pratique DevSecOps/PHP/Pentest) |
 | **PDF** | [`pdf/`](pdf/) | **Pack de 8 livrets PDF A4** mis en page pour réviser confortablement (générables via `scripts/build_pdfs.py`) |
-| **NLM** | [`notebooklm/`](notebooklm/) | **Pack de 11 sources `.md` optimisées pour NotebookLM** ([guide & prompts](notebooklm/README_NOTEBOOKLM.md) + [sources](notebooklm/sources/)) |
-| **NLM** | [`notebooklm/`](notebooklm/) | **Pack de 11 sources `.md` optimisées pour NotebookLM** ([guide & prompts](notebooklm/README_NOTEBOOKLM.md) + [sources](notebooklm/sources/)) |
+| **NLM** | [`notebooklm/`](notebooklm/) | **Pack de 11 sources `.md` optimisées pour NotebookLM** ([ouvrir le notebook](https://notebook.google.com/notebook/ff4fce81-5a87-4cfd-9163-880b47ea24c8) · [guide & prompts](notebooklm/README_NOTEBOOKLM.md) · [sources](notebooklm/sources/)) |
 
 ---
 
