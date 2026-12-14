@@ -1,0 +1,43 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environnements & dépendances locales
+.venv/
+venv/
+env/
+exam/.vendor/
+
+# Aperçus / artefacts de génération
+exam/.preview/
+exam/.pptx_x/
+exam/output/test-import/
+*.tmp
+
+# Fichiers de travail temporaires du générateur
+exam/_*.py
+exam/_*.txt
+exam/.theme_block.*
+
+# Éditeurs / IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Jupyter
+.ipynb_checkpoints/

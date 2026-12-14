@@ -2,17 +2,21 @@
 
 ## Format de restitution
 
+Les slides sont le **support de ton oral devant le jury** (pas un document à lire seul). Tu présentes, tu argumentes ; le PowerPoint illustre.
+
 | Élément | Consignes |
 |---|---|
-| **Support** | PowerPoint (importable dans Google Slides) |
+| **Public** | Jury RNCP (1 pédagogique + 2 professionnels externes) |
+| **Support** | PowerPoint / Google Slides projeté pendant l’oral |
 | **Durée orale** | **10 minutes** *(à confirmer selon consignes)* |
 | **Posture** | Consultant / expert sécurité face au jury |
 | **Compétences** | **C6 → C11** |
 
-### Règles slides (10 min)
+### Règles slides (oral 10 min)
 
 - Environ **8 à 10 slides** (1 message clé par slide)
-- 3 à 5 bullets courts — zéro pavé
+- 3 à 5 bullets courts — zéro pavé (le détail se dit à l’oral)
+- Tu **commentes** devant le jury, tu ne récites pas les bullets
 - Couvrir C6–C11 (dont **C11 RGAA**, souvent oublié)
 
 ## Organisation de ce dossier
@@ -34,11 +38,15 @@ footer: Message clé à retenir
 
 - Point 1
 - Point 2
-- Point 3
+
+## Notes oral
+
+- Ce qu’il faut dire devant le jury
 ```
 
 - `type: title` → slide de couverture
 - `type: content` → slide classique (défaut)
+- `## Notes oral` → note de révision dans `output/`
 - Préfixe : `01-…md`, `02-…md`, …
 
 ## Générer le PowerPoint
@@ -49,7 +57,7 @@ source .venv/bin/activate
 python generate_pptx.py bloc-2
 ```
 
-→ `output/soutenance-bloc-2.pptx`
+→ `output/MASIA-Antoine-soutenance-bloc-2.pptx` + `output/notes-revision-bloc-2.md`
 
 ## Checklist contenu exam
 
