@@ -8,13 +8,13 @@ Les slides sont le **support de ton oral devant le jury** (pas un document à li
 |---|---|
 | **Public** | Jury RNCP (1 pédagogique + 2 professionnels externes) |
 | **Support** | PowerPoint / Google Slides projeté pendant l’oral |
-| **Durée orale** | **10 minutes** *(à confirmer selon consignes)* |
+| **Durée orale** | **20 minutes** |
 | **Posture** | Consultant / expert sécurité face au jury |
 | **Compétences** | **C6 → C11** |
 
-### Règles slides (oral 10 min)
+### Règles slides (oral 20 min)
 
-- Environ **8 à 10 slides** (1 message clé par slide)
+- Environ **37 slides** (1 message clé par slide)
 - 3 à 5 bullets courts — zéro pavé (le détail se dit à l’oral)
 - Tu **commentes** devant le jury, tu ne récites pas les bullets
 - Couvrir C6–C11 (dont **C11 RGAA**, souvent oublié)

@@ -537,15 +537,34 @@ def _cvss_severity(text: str) -> str | None:
     return None
 
 
-def _column_widths(table_data: list[list[str]], width_in: float) -> list[float]:
+def _column_widths(table_data: list[list[str]], width_in: float, size_pt: float = 14) -> list[float]:
     n_cols = max(len(row) for row in table_data)
     longest = [
         max(len(_clean_md(row[ci])) if ci < len(row) else 0 for row in table_data)
         for ci in range(n_cols)
     ]
     weights = [min(max(n, 10), 60) for n in longest]
-    total = sum(weights)
-    return [width_in * w / total for w in weights]
+    # Un mot ne se coupe pas : chaque colonne doit contenir son mot le plus long.
+    min_w = [
+        max(
+            (_text_width(word, size_pt + 1, True) for row in table_data if ci < len(row)
+             for word in _clean_md(row[ci]).split()),
+            default=0.0,
+        ) / 0.97 + 2 * CELL_PAD_X + 0.05
+        for ci in range(n_cols)
+    ]
+    fixed: dict[int, float] = {}
+    while True:
+        free = [ci for ci in range(n_cols) if ci not in fixed]
+        rest = width_in - sum(fixed.values())
+        total = sum(weights[ci] for ci in free) or 1
+        widths = {ci: rest * weights[ci] / total for ci in free}
+        too_small = [ci for ci in free if widths[ci] < min_w[ci]]
+        if not too_small or len(too_small) == len(free):
+            widths.update(fixed)
+            return [widths[ci] for ci in range(n_cols)]
+        for ci in too_small:
+            fixed[ci] = min_w[ci]
 
 
 def _row_heights(table_data: list[list[str]], widths: list[float], size_pt: float) -> list[float]:
@@ -561,7 +580,7 @@ def _row_heights(table_data: list[list[str]], widths: list[float], size_pt: floa
 
 
 def _table_height(table_data, width_in: float, size_pt: float) -> float:
-    return sum(_row_heights(table_data, _column_widths(table_data, width_in), size_pt))
+    return sum(_row_heights(table_data, _column_widths(table_data, width_in, size_pt), size_pt))
 
 
 def _cell_border(tcPr, color_hex: str, sides=("a:lnL", "a:lnR", "a:lnT", "a:lnB")) -> None:
@@ -578,7 +597,7 @@ def _render_table(slide, table_data: list[list[str]], x: float, y: float, width_
         return 0.0
     n_rows = len(table_data)
     n_cols = max(len(row) for row in table_data)
-    widths = _column_widths(table_data, width_in)
+    widths = _column_widths(table_data, width_in, size_pt)
     heights = _row_heights(table_data, widths, size_pt)
 
     shape = slide.shapes.add_table(
@@ -881,7 +900,7 @@ def add_content_slide(prs: Presentation, doc: SlideDoc, *, index: int = 1, total
 
     elif items and doc.tables:
         use_dl = _uses_dl(items)
-        steps = [(16, 14), (16, 13), (15, 13), (15, 12), (14, 12), (16, 12), (15, 11), (14, 11), (13, 11), (13, 10), (12, 10), (12, 9), (11, 9)]
+        steps = [(18, 17), (17, 16), (17, 15), (16, 15), (16, 14), (16, 13), (15, 13), (15, 12), (14, 12), (16, 12), (15, 11), (14, 11), (13, 11), (13, 10), (12, 10), (12, 9), (11, 9)]
         chosen = steps[-1]
         for b_size, t_size in steps:
             if use_dl:

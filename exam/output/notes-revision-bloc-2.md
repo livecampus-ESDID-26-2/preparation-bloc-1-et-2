@@ -1,320 +1,139 @@
-# Note de revision orale -- bloc-2
+# Notes de révision orale — BC02 SecureDev
 
-> A relire avant / pendant les 10 min devant le jury. Ce qui est sur la slide reste court ; ici : ce qu'il faut **dire**. 
-
-- Candidat : **MASIA Antoine**
-- Support : `MASIA-Antoine-soutenance-bloc-2.pptx`
-- Nombre de slides : **9**
+> Candidat : **MASIA Antoine** · Support : `MASIA-Antoine-soutenance-bloc-2.pptx`  
+> Oral **20 min** · 37 slides · Compétences **C6 → C11**
 
 ---
 
+## Partie A — Fil à retenir (30 s)
 
-## Lexique des termes cles -- BC01
-
-> Definis ces termes avec precision si le jury te les pose. Explique comme a un DSI.
-
----
-
-### Certifications & normes
-
-**CSPN -- Certification de Securite de Premier Niveau**
-Certification delivree par l'**ANSSI** sur un **produit / systeme cible (la TOE)**. Elle atteste qu'un produit resiste a un attaquant de niveau modere apres ~25 jours-homme d'evaluation par un **CESTI** agree. Version francaise allegee des Criteres Communs (CC). != ISO 27001 qui certifie l'*organisation*.
-
-**ISO 27001**
-Norme internationale pour le **Systeme de Management de la Securite de l'Information (SMSI)**. Certifie que l'*organisation* gere ses risques SI de facon systematique (politiques, procedures, revues internes). != CSPN qui certifie le *produit ou SI cible*.
-
-**ISO 27002**
-Recueil de 93 mesures de securite applicatives et organisationnelles. Les articles ss.8.25-8.31 couvrent la securite dans le cycle de developpement logiciel (SDLC). Reference pour construire un plan d'action correctif.
-
-**NIS2 (Directive 2022/2555)**
-Directive europeenne elargie. Obligations de cybersecurite et de notification d'incidents (< 24 h) pour les entites essentielles (OES). Le Ministere de la Justice = entite essentielle. Transposee en droit francais en 2024.
+SecureDev a 50 développeurs (15 / 25 / 10), 3 apps critiques (A portail, B API, C projets) et 4 failles d’audit (SQLi Critique, MFA Élevée, droits Moyenne, pas de tests auto Moyenne).  
+Ma réponse : **politique (C6) + référentiel (C7) + correctifs + CI/CD + veille (C8) + formation différenciée (C9/C10) + RGAA (C11)**.
 
 ---
 
-### Evaluation & audit
+## Partie B — Slide par slide
 
-**TOE -- Target of Evaluation**
-Perimetre exact soumis a la CSPN. Ici : SI judiciaire (portail + app dossiers + API + BDD sensible). Tout ce qui est hors TOE n'est pas evalue -- il faut le delimiter precisement dans la cible de securite.
+### Slide 1 — Titre
+Consultant SecureDev. Fil : diagnostic → objectifs → référentiel → failles → auto → veille → compétences → planning → RGAA.
 
-**CESTI -- Centre d'Evaluation de la Securite des Technologies de l'Information**
-Laboratoire prive agree ANSSI qui realise l'evaluation technique (~25 j/h). Exemples : Quarkslab, AMOSSYS, Thales SIX GTS. Son rapport est soumis a l'ANSSI qui delivre (ou non) le certificat CSPN.
+### Slide 2 — Diagnostic
+Preuves = 3 annexes. Lier A↔MFA/validation, B↔SQLi/accès, C↔tests auto. Lacune enquête = automatisation.
 
-**PASSI -- Prestataire d'Audit de Securite des SI**
-Label ANSSI pour les prestataires d'audit. Un audit a blanc PASSI *avant* le CESTI valide la cible de securite et reduit les risques d'echec couteux.
+### Slide 3 — Flux entre les applications
+Schéma annexe 3 : A ↔ API B (données clients, contrôle d'accès + validation) · C ↔ API B (données de projet, accès sécurisé + surveillance continue). L'API B est le point central → priorité de la remédiation.
 
-**Boite grise**
-Methode d'audit intermediaire : l'auditeur dispose de comptes applicatifs et de documentation partielle (schemas, API spec) mais pas du code source complet. Adapte aux SI sensibles (donnees judiciaires) pour limiter les risques de DoS.
+### Slide 4 — Objectifs / politique (C6)
+Objectifs CID sur données clients & API. Acteurs Direction/RSSI/CTO/Devs/PO/RH. Délais de correction 2 jours / 1 semaine / 1 mois (= SLA). Exceptions 1 mois max avec protection temporaire. Revue annuelle (= PDCA, maturité SAMM). S'appuie sur l'existant (processus de dév/MEP, SonarQube, audit).
 
-**CVSS -- Common Vulnerability Scoring System**
-Score standardise (0-10) mesurant la severite d'une vulnerabilite.
-- >= 9.0 : Critique (ex : SQLi public sans auth = 9.8)
-- 7.0-8.9 : Eleve
-- 4.0-6.9 : Moyen
-Trois composantes : Base (exploitabilite / impact), Temporelle (patch dispo ?), Environnementale (contexte SI).
+### Slide 5 — Référentiel (C7)
+6 familles : injections, accès serveur, auth/MFA, secrets, erreurs/logs, composants (frameworks/ORM maintenus, libs validées, IdP). Source de vérité = wiki Git.
 
----
+### Slides 6 à 11 — Les 6 règles du référentiel (détail)
+Même format partout : faille ou app SecureDev concernée · outil qui vérifie · tableau Interdit / Obligatoire.
+- **6 Injections** : requête préparée / ORM, validation serveur, échappement. SQLi API B + App A. A05:2025.
+- **7 Contrôle d'accès** : vérif serveur à chaque appel, anti-IDOR, RBAC + refus par défaut. API B. A01:2025.
+- **8 Auth & sessions** : MFA via IdP, Argon2id/bcrypt, cookie HttpOnly/Secure/SameSite. MFA admin absent. A07:2025.
+- **9 Secrets** : coffre / secrets CI, un secret par environnement, Gitleaks. Règle préventive (l'audit ne cite pas de fuite). **Jamais de secret, de .env ni de données clients envoyés à un assistant IA** : fichiers sensibles exclus (.cursorignore, exclusions Copilot), données fictives, outils IA validés uniquement.
+- **10 Erreurs & logs** : message générique, logs sécu sans données sensibles, échec sécurisé. Surveillance C ↔ B. A09 / A10:2025.
+- **11 Composants** : frameworks/IdP éprouvés, vérif avant ajout, SCA + Trivy + SBOM. A03:2025.
 
-### Methode de risque EBIOS RM
+### Slide 12 — Remédiation
+Lire chaque ligne : faille → où + délai → correctif → règle qui l'empêche de revenir → test qui le vérifie.
 
-**EBIOS Risk Manager**
-Methode d'analyse de risques de l'ANSSI (version 2018). 5 ateliers structures :
-1. Atelier 1 -- Cadrage & socle de securite (perimetre, biens, niveau socle 0-3)
-2. Atelier 2 -- Sources de risque (SR) & objectifs vises (OV)
-3. Atelier 3 -- Scenarios strategiques (impact sur les VM)
-4. Atelier 4 -- Scenarios operationnels (chemins d'attaque EE, vraisemblance)
-5. Atelier 5 -- Traitement du risque (plan d'action, risques residuels)
+| Faille | Où · délai | Correctif | Règle | Test auto |
+|---|---|---|---|---|
+| SQLi API (Critique) | API B + App A · 48 h | Requêtes préparées + validation serveur | Injections (6) | SAST + DAST ZAP |
+| MFA admin (Élevée) | App A + consoles · 7 j | MFA via l'IdP | Auth (8) | DAST connexion admin |
+| Droits larges (Moyenne) | API B · 1 mois | RBAC + contrôle du propriétaire | Accès (7) | Tests d'autorisation CI |
+| Pas de tests auto (Moyenne) | App C puis toutes · 1 mois | Pipeline avec gates bloquantes | Secrets, erreurs, composants (9–11) | Gitleaks, SAST, SCA, DAST (13) |
 
-**Valeur Metier (VM) vs Bien Support (BS)**
-VM = ce que l'organisation veut *vraiment* proteger : un processus metier ou une information critique. Ex : "dossiers judiciaires" (VM1). BS = l'actif technique qui *heberge* la VM (serveur BDD, API, reseau). La distinction est fondamentale dans EBIOS RM.
+### Slide 13 — Automatisation (synthèse)
+Pre-commit Gitleaks → PR SAST/SCA/SonarQube → préprod ZAP → Trivy/SBOM → Go/No-Go Critique/Haute → prod : surveillance continue de l'API B.
 
-**DICT**
-Criteres de securite francais :
-- **D**isponibilite : le SI fonctionne quand on en a besoin
-- **I**nteGrite : les donnees n'ont pas ete alterees
-- **C**onfidentialite : seules les personnes autorisees y acCedent
-- **T**racabilite : toute action est enregistree et verifiable
-Remplace le triptyque CIA (Confidentiality / Integrity / Availability) pour les SI etatiques.
+### Slides 14 à 19 — Les 6 étapes du pipeline (détail)
+Même format : c'est quoi · outils · ce que ça détecte · si ça échoue · lien SecureDev.
+- **14 Local (pre-commit)** : Gitleaks + linters à chaque commit ; commit refusé si secret. Contournable → la CI refait le scan.
+- **15 Pull Request** : SAST (code, Semgrep/SonarQube) + SCA (dépendances) + 1 relecteur avec check-list ; fusion bloquée si Critique/Haute. SonarQube déjà connu des intermédiaires.
+- **16 Build** : Trivy sur l'image + SBOM archivé ; image non publiée si échec. Hypothèse conteneurs à annoncer.
+- **17 Préprod (DAST)** : OWASP ZAP sur l'app qui tourne, données fictives ; pas de MEP si échec. SAST lit le code, DAST teste l'app.
+- **18 Go / No-Go** : 0 Critique/Haute ouverte ; exception RSSI 1 mois max ; décision Tech Lead + Champion.
+- **19 Production** : logs + alertes (API B), revue des accès, veille → ticket, retour d'expérience → nouvelle règle/test.
 
-**Socle ANSSI**
-Ensemble de mesures de base evaluees sur une echelle 0-3 (0 = absent, 3 = implemente et controle). Un score < 2/3 sur un item valide l'existence d'un scenario d'attaque dans EBIOS.
+### Slide 20 — Veille (C8, synthèse)
+Tech quotidien (CERT-FR, KEV) · Juridique trimestriel · Opportunités mensuel. Filtré A/B/C. Alerte → ticket avec délai de correction.
 
-**SR / EE**
-- SR (Source de Risque) : l'acteur malveillant (cybercriminel, insider, Etat)
-- EE (Evenement Elementaire) : chaque etape du chemin d'attaque
-  EE.1 Connaitre -> EE.2 Rentrer -> EE.3 Trouver -> EE.4 Exploiter
+### Slides 21 à 25 — La veille en détail (C8)
+- **21 Tech** : CERT-FR, NVD/CVE, CISA KEV (failles déjà exploitées), avis frameworks ; quotidien ; DevSecOps + RSSI.
+- **22 Juridique** : RGPD/CNIL (72 h), NIS2 (selon taille/secteur, à vérifier), CRA (signalement depuis sept. 2026, complet fin 2027) ; trimestriel ; DPO + RSSI.
+- **23 Opportunités** : OWASP, éditeurs, conférences ; passkeys, règles SAST, signature d'images ; mensuel ; Security Champions ; pilote avant adoption.
+- **24 Filtre** : comparer l'alerte au SBOM ; priorité CVSS + KEV + exposition (A et B avant C).
+- **25 Sortie** : alerte → gravité → ticket → correction → vérif pipeline ; délais de la politique ; tableau de bord mensuel.
 
----
+### Slide 26 — Compétences (C9, synthèse)
+4 sources pour le vrai niveau → 3 niveaux = 3 parcours.
 
-### Vulnerabilites (OWASP Top 10:2025)
+### Slides 27 à 30 — Compétences en détail (C9)
+- **27 Méthode** : questionnaire (déclaratif) → entretiens 20 min avec les chefs d'équipe → lien avec les failles de l'audit → exercice pratique SQLi dans un lab. Un dev peut changer de groupe.
+- **28 Débutants (15)** : bases, pas de Security by Design ni d'outils. Risque = SQLi. Socle OWASP + 6 règles. Objectif : quiz + corriger seul une SQLi (requête préparée).
+- **29 Intermédiaires (25)** : concepts + SonarQube basique, **pas de tests auto** (faille 4). Revue de code + SAST/SCA/DAST. Objectif : test bloquant dans le pipeline de l'app C. Groupe prioritaire.
+- **30 Avancés (10)** : standards + politiques déjà mises en place. Security Champions, STRIDE + animation des revues. Condition : ~10 % de temps dédié officiel.
 
-**SQLi -- Injection SQL (OWASP A05:2025 / CWE-89)**
-L'attaquant insere du code SQL dans un champ de saisie. Si l'application concatene directement la saisie dans la requete (au lieu de requetes preparees), le moteur BDD execute le code malveillant.
-Impact : lecture, modification, suppression de tables entieres. CVSS jusqu'a 9.8.
-Remede : requetes preparees (PDO/ORM) + compte BDD en moindre privilege (SELECT/INSERT uniquement, 0 SUPERUSER).
+### Slide 31 — Planning des ateliers (C10)
+M1 socle OWASP (débutants) + Attack & Fix SQLi (tous) · M2 MFA/accès (intermédiaires) · M2–3 DevSecOps (intermédiaires + avancés) · M3 STRIDE + revue de code (avancés).
 
-**XSS -- Cross-Site Scripting (OWASP A05:2025 / CWE-79)**
-Injection de code JavaScript malveillant dans une page web.
-- XSS stocke : payload enregistre en BDD, execute pour chaque visiteur
-- XSS reflechi : via un lien piege
-Impact : vol de cookies de session, redirection, defacement.
-Remede : echappement des sorties (htmlspecialchars), Content Security Policy (CSP), HttpOnly sur cookies.
+### Slides 32 et 33 — Organisation et mesure (C10)
+- **32 Organisation** : ateliers 3 h, 12 max, 70 % pratique · **Lunch & Learn** = 1 h par mois au déjeuner, un Champion présente une faille ou un outil (entretient les acquis) · **Onboarding** = socle sécurité pour chaque nouvel arrivant avant de coder · animé par les Champions.
+- **33 Kirkpatrick** : 1 satisfaction (questionnaire fin d'atelier) → 2 apprentissage (quiz avant/après) → 3 comportement (pull requests conformes au référentiel) → 4 résultats (moins de failles : pipeline, prod, audit).
 
-**CSRF -- Cross-Site Request Forgery (OWASP A01:2025 / CWE-352)**
-Forcer le navigateur d'un utilisateur authentifie a envoyer une requete non desiree (ex : modifier un dossier judiciaire depuis un site tiers). Exploite la confiance du serveur envers le navigateur.
-Remede : jeton CSRF (synchronizer token pattern), SameSite=Strict sur les cookies.
+### Slides 34 et 35 — Accessibilité RGAA (C11)
+- **34 RGAA** = référentiel français pour rendre un contenu numérique utilisable par les personnes handicapées ; reprend la norme internationale WCAG niveau AA. **POUR** : Perceptible (voir ou entendre : alt, sous-titres) · Utilisable (sans souris : lab au clavier) · Compréhensible (clair, même déroulé) · Robuste (marche avec le lecteur d'écran : PDF balisé, code en texte).
+- **35 Mesures** : avant = demander les besoins à l'inscription + référent handicap ; après = vérifier (WAVE, Axe, PowerPoint) + avis. Contraste 4,5:1 → malvoyants · alt → aveugles · PDF balisé → aveugles · sous-titres + transcription → sourds · clavier → handicap moteur · binômage → dys, attention · temps majoré → dys, moteur.
 
-**API sans authentification (OWASP A07:2025 / CWE-287)**
-Endpoint API accessible sans credential valide. Permet l'acces direct aux donnees sans passer par le portail securise.
-Impact : exfiltration de donnees judiciaires sans trace ni alerte. CVSS jusqu'a 9.1.
-Remede : authentification JWT (JSON Web Token), API Gateway avec validation systematique, OAuth2.
+### Slide 36 — Coût de la formation vs coût d'une faille
+- **Formation ≈ 42 250 €** pour 50 personnes : temps des devs 22 750 € (455 h × 50 €/h) + formateur 10 500 € (14 ateliers × 750 €) + supports, labs, accessibilité 9 000 €.
+- **Par personne** : débutant 740 € (7 h) · intermédiaire 890 € (10 h) · avancé 890 € (10 h) · moyenne 845 €.
+- **1 fuite de données (SQLi API B) ≈ 390 000 €** : perte de clients 200 k€ + amende CNIL 100 k€ + arrêt/correction 40 k€ + réponse à incident 30 k€ + juridique 20 k€.
+- **≈ 9 fois plus cher**. Plafond RGPD défaut de sécurité : 10 M€ ou 2 % du CA mondial. Ordres de grandeur, CA de SecureDev inconnu.
 
----
-
-### Outils d'audit
-
-- **Burp Suite / OWASP ZAP** (couche Web/API) : proxy HTTP pour intercepter et modifier les requetes. Detection SQLi, XSS, CSRF, fuzzing.
-- **Nessus / OpenVAS** (couche infra/reseau) : scanner CVE, mauvaises configurations, patchs manquants.
-- **Semgrep** (SAST -- Static Application Security Testing) : analyse statique du code source. Detecte les patterns dangereux (concatenation SQL, entrees non validees) directement dans le code.
-- **Trivy** (SCA -- Software Composition Analysis) : vulnerabilites dans images Docker et dependances (CVE dans librairies tierces).
-- **SIEM** (Security Information and Event Management) : agregat et correlation des logs pour detecter les incidents en temps reel.
-
----
-
-### References
-
-- **OWASP ASVS** : Application Security Verification Standard. 3 niveaux (L1 opportuniste / L2 standard / L3 critique). Criteres verifiables pour l'audit applicatif.
-- **RBAC** (Role-Based Access Control) : gestion des droits par roles (admin, juge, avocat) au lieu de par individu. Limite l'impact d'une compromission.
-- **DMZ** (DeMilitarized Zone) : segment reseau protege par deux pare-feu, entre Internet et le reseau interne. Les serveurs exposes (portail web, SMTP, DNS) sont en DMZ. Le reseau interne (BDD sensible, messagerie) est derriere le second pare-feu.
+### Slide 37 — Conclusion
+- **Tout de suite** : corriger les SQLi de l'API B + MFA admin → mesure : 0 SQLi au nouveau test, 100 % des admins avec MFA.
+- **Sous 90 jours** : publier le référentiel, tests bloquants dans le pipeline (« gates »), 1er cycle d'ateliers → mesure : tous les projets passent par les tests, satisfaction ≥ 4/5.
+- **Sous 6 mois** : 1 Champion actif par équipe, maturité mesurée avec OWASP SAMM (note de 0 à 3) → mesure : moins de failles critiques/élevées, délais de correction respectés (2 j / 1 sem. / 1 mois), 90 % des pull requests relues avec la checklist sécurité.
 
 ---
 
+## Partie C — Lexique BC02 (jury)
+
+**Security by Design** — intégrer la sécurité dès la conception (threat modeling, règles de code), pas en fin de projet.
+
+**OWASP SAMM** — modèle de maturité pour piloter la sécu logicielle (évaluation + feuille de route).
+
+**SAST / SCA / DAST** — analyse code source / dépendances / application en exécution.
+
+**SBOM** — inventaire des composants logiciels (utile veille CVE + CRA).
+
+**Security Champion** — dev référent sécu dans une équipe, avec temps dédié.
+
+**Kirkpatrick** — 4 niveaux d’évaluation formation : satisfaction → acquis → comportement → résultats.
+
+**RGAA 4.1** — référentiel FR d’accessibilité (WCAG 2.1 AA) ; 4 principes POUR.
+
+**IDOR** — accès à une ressource d’un autre utilisateur en changeant un identifiant ; se corrige côté serveur.
+
+**RBAC** — contrôle d’accès basé sur les rôles.
+
+**PDCA** — Plan Do Check Act : amélioration continue de la politique.
 
 ---
 
-## Notes orales -- slide par slide
-
----
-
-## Slide 1 -- Sécuriser les développements & former au Security by Design
-
-*Fichier source :* `01-titre.md`
-
-### A mentionner a l'oral
-
-- Te présenter en consultant : objectif = ancrer la sécurité dans le développement et la formation.
-- Rappeler les 3 entrées du sujet : enquête, cartographie, résultats d’audits.
-- Annoncer le fil C6→C11 (politique → référentiel → veille → compétences → formation → RGAA).
-
----
-
-## Slide 2 -- Diagnostic des 3 données d’entrée
-
-*Fichier source :* `02-diagnostic-entrees.md`
-
-**Message cle (footer) :** Message clé : partir des 3 entrées du sujet, pas d’une PSSI générique.
-
-### A mentionner a l'oral
-
-- Synthétiser en 30–40 s les 3 entrées : ce sont tes preuves, pas des opinions.
-- Montrer l’écart déclaratif vs audit (ex. « on maîtrise SQLi » alors qu’une faille est trouvée).
-- Mentionner tôt les besoins handicap → tu prépareras C11 (souvent oublié).
-
-### Rappels affiches sur la slide
-
-- Cartographie : applications N1 / N2 / N3 + stacks réelles
-- Audits : top failles récurrentes + ce qui est déjà en place
-- Enquête : niveaux déclarés, écarts vs audits, volontaires Champions
-- Besoins d’aménagement signalés (lien C11)
-
----
-
-## Slide 3 -- Politique de sécurité applicative  ·  C6
-
-*Fichier source :* `03-politique-c6.md`
-
-**Message cle (footer) :** Message clé : politique proportionnée à la criticité, sponsorisée par la direction.
-
-### A mentionner a l'oral
-
-- Insister : co-construction avec les acteurs, sinon PDF mort.
-- Exigences proportionnées N1/N2/N3 issues de la cartographie.
-- Citer les SLA et le processus de dérogation (durée limitée + mesure compensatoire).
-- PDCA / SAMM = pilotage, pas one-shot.
-
-### Rappels affiches sur la slide
-
-- Acteurs : Direction, RSSI, DSI/CTO, Devs/Ops, DPO, Métiers, RH
-- Règles par criticité N1/N2/N3 (Security by Design, Go/No-Go MEP)
-- SLA vulnérabilités : Critique < 48 h · Élevée < 7 j · Moyenne < 30 j
-- Dérogations formalisées + revue annuelle PDCA / OWASP SAMM
-
----
-
-## Slide 4 -- Référentiel « Développeur Sécurité »  ·  C7
-
-*Fichier source :* `04-referentiel-c7.md`
-
-**Message cle (footer) :** Message clé : règles concrètes sur les vraies stacks + exemples ❌/✅.
-
-### A mentionner a l'oral
-
-- Security by Design = shift left ; Privacy by Design = RGPD art. 25.
-- Donner 1 exemple ❌/✅ adapté à la stack réelle du sujet.
-- Expliquer SAST vs SCA vs DAST et où ça se place dans la CI.
-- Progressive security gates : warning d’abord, puis blocage Critique/Haute.
-
-### Rappels affiches sur la slide
-
-- Principes Security by Design & Privacy by Design (RGPD art. 25)
-- Règles ciblées : SQLi, IDOR, secrets, auth — stacks de la cartographie
-- Protocoles : check-list PR + SAST / SCA / DAST en CI (security gates)
-- Format vivant : wiki Git, adoptable au quotidien
-
----
-
-## Slide 5 -- Dispositif de veille (3 axes)  ·  C8
-
-*Fichier source :* `05-veille-c8.md`
-
-**Message cle (footer) :** Message clé : 3 axes + filtre SBOM/cartographie + action traçable.
-
-### A mentionner a l'oral
-
-- Ne pas oublier le 3ᵉ axe : **opportunités technologiques** (exigence C8).
-- Filtrer par cartographie / SBOM (sinon noyade CVE).
-- Citer CRA si éditeur logiciel + RGPD/NIS2 selon le contexte.
-- Toute veille doit finir en ticket ou MAJ C6/C7.
-
-### Rappels affiches sur la slide
-
-- Technique : CERT-FR, CVE/NVD, CISA KEV, EPSS, Dependabot
-- Juridique : RGPD, NIS2, CRA, LPM (selon secteur)
-- Opportunités technologiques : Passkeys, SAST, SBOM…
-- Circuit : collecte → filtrage → qualification → ticket → diffusion
-
----
-
-## Slide 6 -- Analyse des compétences  ·  C9
-
-*Fichier source :* `06-competences-c9.md`
-
-**Message cle (footer) :** Message clé : croiser enquête déclarative et constats d’audit.
-
-### A mentionner a l'oral
-
-- Expliquer l’échelle 0–3 et comment tu as groupé (G1–G5).
-- Valoriser le croisement enquête × audits (biais d’auto-évaluation).
-- Identifier les futurs Security Champions dès maintenant.
-- Lier aux besoins d’aménagement pour C11.
-
-### Rappels affiches sur la slide
-
-- Matrice 0–3 (non initié → référent)
-- Groupes G1→G5 selon niveaux et métiers
-- Écarts déclaratif vs audits (ex. SQLi « maîtrisée » mais trouvée en prod)
-- Volontaires Security Champions + besoins d’aménagements
-
----
-
-## Slide 7 -- Plan de formation & ateliers  ·  C10
-
-*Fichier source :* `07-formation-c10.md`
-
-**Message cle (footer) :** Message clé : ateliers pratiques Attack & Fix, pas des slides de 3 heures.
-
-### A mentionner a l'oral
-
-- Différencier les publics (reco ANSSI) : pas de formation unique.
-- Insister sur le pratique (Attack & Fix, Juice Shop / code maison).
-- Security Champions = temps dédié officiel, sinon ça meurt.
-- Kirkpatrick 1→4 : satisfaction → acquis → comportement → résultats métier.
-
-### Rappels affiches sur la slide
-
-- Parcours différenciés par public (juniors, confirmés, leads, Ops, managers)
-- Ateliers : Attack & Fix, STRIDE / Security by Design, Secure Code Review
-- Pérennisation : Security Champions (temps dédié), Lunch & Learn, onboarding
-- Mesure Kirkpatrick (4 niveaux) + KPI (baisse des failles critiques)
-
----
-
-## Slide 8 -- Accessibilité & handicap (RGAA)  ·  C11
-
-*Fichier source :* `08-rgaa-c11.md`
-
-**Message cle (footer) :** Message clé : RGAA 4.1 (POUR) — jamais de code en image, jamais uniquement la couleur.
-
-### A mentionner a l'oral
-
-- Ne jamais zapper C11 : compétence explicite BC02, très rentable devant le jury.
-- Citer RGAA 4.1 + POUR + 2–3 mesures concrètes sur tes supports/labs.
-- Lier aux besoins recensés dans l’enquête / avec le référent handicap.
-- Phrase utile : l’accessibilité aide aussi toute l’équipe (clarté des supports).
-
-### Rappels affiches sur la slide
-
-- RGAA 4.1 — principes POUR (Perceptible, Utilisable, Compréhensible, Robuste)
-- Supports : contrastes ≥ 4,5:1, alt, PDF balisés, code en texte brut
-- Vidéos : sous-titres + transcriptions ; labs : clavier / binômage / temps majoré
-- Coordination référent handicap / RH dès l’inscription
-
----
-
-## Slide 9 -- Conclusion & prochaines étapes
-
-*Fichier source :* `09-conclusion.md`
-
-**Message cle (footer) :** Posture : consultant — culture Shift Left, conformité durable.
-
-### A mentionner a l'oral
-
-- Terminer sur le ROI et 2–3 priorités immédiates actionnables.
-- Rappeler le lien BC01→BC02 : diagnostiquer/corriger puis pérenniser.
-- Posture consultant : décisions demandées (validation politique, budget formation).
-
-### Rappels affiches sur la slide
-
-- Synthèse ROI : baisse des vulnérabilités, culture sécurité, conformité
-- Priorités immédiates : publier C6/C7, lancer le parcours G1–G3, activer la veille
-
----
+## Partie D — Sources utiles
+
+| Source | Usage |
+|---|---|
+| OWASP Top 10:2025 | Cartographier SQLi / auth / accès |
+| OWASP ASVS | Exigences vérifiables pour le référentiel |
+| OWASP SAMM | Maturité C6 |
+| Guide hygiène ANSSI | Socle organisationnel |
+| RGAA 4.1 (accessibilite.numerique.gouv.fr) | C11 |
+| CERT-FR / CISA KEV | Veille C8 |
