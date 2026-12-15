@@ -7,7 +7,7 @@ footer: Intermédiaires : passer de « je connais » à « je l'automatise dans 
 # Intermédiaires : 25 développeurs  ·  C9
 
 - Constat enquête : maîtrisent les concepts et utilisent SonarQube de façon basique
-- Lacune principale : pas de tests de sécurité automatisés, la faille 4 de l'audit
+- Lacunes (enquête) : pratiques de sécurité avancées + tests automatisés, la faille 4 de l'audit
 - Recommandation : revue de code sécurité + mise en place des outils dans le pipeline (SAST, SCA, DAST)
 - Ateliers : Attack & Fix SQLi (mois 1) + MFA et droits (mois 2) + pipeline DevSecOps (mois 2–3)
 - Objectif mesurable : ajouter un test de sécurité bloquant dans le pipeline de l'app C

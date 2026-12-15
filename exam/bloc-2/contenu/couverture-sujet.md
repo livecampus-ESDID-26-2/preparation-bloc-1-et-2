@@ -19,13 +19,16 @@
 | Élément d'annexe | Slide |
 |---|---|
 | Annexe 1 : niveaux 15 / 25 / 10 + recommandations « à définir » | 02, 26, 28 à 30 |
-| Annexe 1 : lacune automatisation des tests | 02, 13 à 19, 29, 31 |
+| Annexe 1 : spécialisation des avancés (Security Champions) | 26, 30, 31 |
+| Annexe 1 : lacunes pratiques avancées + automatisation des tests | 02, 13 à 19, 29, 31 |
+| Annexe 2 : 4 niveaux de criticité (critique, élevé, moyen, faible) | 04, 12 |
 | Annexe 2 : MFA admin (Élevée) | 02, 04, 08, 12, 29 |
 | Annexe 2 : SQLi API (Critique) | 02, 06, 12, 15, 17, 27, 28, 31 |
 | Annexe 2 : droits utilisateurs (Moyenne) | 02, 07, 12, 19, 31 |
 | Annexe 2 : pas de tests auto (Moyenne) | 02, 09, 12, 13 à 19, 29 |
 | Annexe 3 : apps A / B / C | 02, 03, 12, 17, 24, 29, 31 |
 | Annexe 3 : flux A ↔ B et C ↔ B (contrôles, validation, surveillance continue) | 03 (schéma), 10, 19 |
+| Annexe 3 : « plan d'actions et de suivi » | 12 (actions), 33 et 37 (suivi par indicateurs) |
 
 ## Compétences RNCP
 

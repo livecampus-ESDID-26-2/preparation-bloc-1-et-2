@@ -24,7 +24,7 @@ Preuves = 3 annexes. Lier A↔MFA/validation, B↔SQLi/accès, C↔tests auto. L
 Schéma annexe 3 : A ↔ API B (données clients, contrôle d'accès + validation) · C ↔ API B (données de projet, accès sécurisé + surveillance continue). L'API B est le point central → priorité de la remédiation.
 
 ### Slide 4 — Objectifs / politique (C6)
-Objectifs CID sur données clients & API. Acteurs Direction/RSSI/CTO/Devs/PO/RH. Délais de correction 2 jours / 1 semaine / 1 mois (= SLA). Exceptions 1 mois max avec protection temporaire. Revue annuelle (= PDCA, maturité SAMM). S'appuie sur l'existant (processus de dév/MEP, SonarQube, audit).
+Objectifs CID sur données clients & API. Acteurs Direction/RSSI/CTO/Devs/PO/RH. Délais de correction 2 jours / 1 semaine / 1 mois / 3 mois (critique / élevée / moyenne / faible = les 4 niveaux de l'audit, = SLA). Exceptions 1 mois max avec protection temporaire. Revue annuelle (= PDCA, maturité SAMM). S'appuie sur l'existant (processus de dév/MEP, SonarQube, audit).
 
 Rôles des acteurs :
 - **Direction** : valide la politique, donne le budget et le temps de formation.

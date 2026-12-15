@@ -8,7 +8,7 @@ footer: Une alerte sans ticket est une information morte : chaque alerte retenue
 
 - C'est quoi : transformer chaque alerte retenue en action suivie, jamais en simple mail lu puis oublié
 - Circuit : alerte → évaluation de la gravité → ticket → correction → vérification par le pipeline
-- Délais : ceux de la politique (slide 4) · critique 2 jours · élevée 1 semaine · moyenne 1 mois
+- Délais : ceux de la politique (slide 4) · critique 2 jours · élevée 1 semaine · moyenne 1 mois · faible 3 mois
 - Suivi : tableau de bord mensuel (alertes reçues, traitées, en retard)
 - Juridique : un changement de loi devient une mise à jour de la politique ou du référentiel
 

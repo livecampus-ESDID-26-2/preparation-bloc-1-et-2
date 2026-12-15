@@ -9,7 +9,7 @@ footer: Objectifs proportionnés à A/B/C, sponsorisés par la direction.
 - Objectifs : Confidentialité données clients · Intégrité API · Disponibilité livraisons
 - Acteurs : Direction · RSSI · CTO · Lead Devs · PO · RH
 - Règles : Security by Design sur A/B · MFA admin obligatoire · moindre privilège
-- Délais de correction : critique 2 jours · élevée 1 semaine · moyenne 1 mois
+- Délais de correction : critique 2 jours · élevée 1 semaine · moyenne 1 mois · faible 3 mois
 - Exceptions : 1 mois maximum, avec une protection temporaire
 - Suivi : politique revue et améliorée chaque année
 
@@ -25,6 +25,6 @@ footer: Objectifs proportionnés à A/B/C, sponsorisés par la direction.
   - RH : organisent les formations et l'onboarding, avec le référent handicap.
 - S'appuyer sur les procédures existantes : processus de développement et de MEP, SonarQube déjà connu des intermédiaires, rapport d'audit.
 - Citer MFA et SQLi comme déclencheurs de la politique (issus de l'audit).
-- Délais de correction = les SLA : 48 h pour la SQLi (critique), 7 jours pour le MFA (élevé), 30 jours pour les droits (moyen).
+- Délais de correction = les SLA : 48 h pour la SQLi (critique), 7 jours pour le MFA (élevé), 30 jours pour les droits (moyen) ; faible = 3 mois, avec la version suivante. L'audit classe sur ces 4 niveaux.
 - Exception = dérogation signée par le RSSI, limitée dans le temps, avec une mesure compensatoire (ex. WAF en attendant le correctif).
 - Revue annuelle = cycle PDCA ; la maturité se mesure avec OWASP SAMM. Ces termes sont à dire si le jury creuse.

@@ -56,9 +56,9 @@ Les règles officielles qui disent **comment** SecureDev développe et exploite 
 - **PO** : ajoute les exigences de sécurité dans les user stories et priorise les corrections dans le backlog.
 - **RH** : organisent les formations et l'onboarding, avec le référent handicap.
 
-### Pourquoi des délais de correction 2 jours / 1 semaine / 1 mois ?
+### Pourquoi des délais de correction 2 jours / 1 semaine / 1 mois / 3 mois ?
 
-Pour rendre la remédiation **mesurable**. Critique (SQLi) = 48 h ; Élevée (MFA) = 7 j ; Moyenne = 30 j.
+Pour rendre la remédiation **mesurable**. Critique (SQLi) = 48 h ; Élevée (MFA) = 7 j ; Moyenne (droits) = 30 j ; Faible = 3 mois. Ce sont les 4 niveaux de criticité de l'audit.
 
 ### C'est quoi une exception, et la revue annuelle ?
 
@@ -400,7 +400,7 @@ La formation fait vivre la politique : sans elle, les mêmes failles reviennent 
 Avec des indicateurs simples :
 
 - **moins de failles critiques et élevées** trouvées par le pipeline et les audits ;
-- **délais de correction respectés** : le temps entre la découverte d'une faille et sa correction (objectifs : critique 2 jours, élevée 1 semaine, moyenne 1 mois) ;
+- **délais de correction respectés** : le temps entre la découverte d'une faille et sa correction (objectifs : critique 2 jours, élevée 1 semaine, moyenne 1 mois, faible 3 mois) ;
 - **90 % des pull requests relues avec la checklist sécurité** (entrées validées, droits vérifiés, pas de secret dans le code) ;
 - **satisfaction des ateliers ≥ 4/5**.
 

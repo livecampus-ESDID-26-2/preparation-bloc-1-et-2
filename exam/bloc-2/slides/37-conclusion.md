@@ -19,7 +19,7 @@ footer: Corriger les failles + former les 50 développeurs + automatiser = une s
 - Finir sur une décision claire pour SecureDev, pas un résumé de toutes les slides.
 - Tests bloquants (« gates ») : si un outil trouve une faille critique, le code ne part pas en production (slide 18).
 - OWASP SAMM : grille qui note de 0 à 3 la maturité sécurité du développement ; on la mesure au début puis à 6 mois pour prouver le progrès.
-- Délai de correction : temps entre la découverte d'une faille et sa correction ; objectifs de la politique (slide 4) : critique 2 jours, élevée 1 semaine, moyenne 1 mois.
+- Délai de correction : temps entre la découverte d'une faille et sa correction ; objectifs de la politique (slide 4) : critique 2 jours, élevée 1 semaine, moyenne 1 mois, faible 3 mois.
 - Checklist sécurité : liste de points vérifiés à chaque relecture de code (entrées validées, droits vérifiés, pas de secret dans le code).
 - Garder 30 s de marge pour « des questions ? ».
 - Si question RGAA : renvoyer aux slides 34 et 35 / principes POUR.

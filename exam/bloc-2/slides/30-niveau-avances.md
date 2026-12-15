@@ -8,7 +8,7 @@ footer: Avancés : transmettre leur expertise pour que la sécurité tienne dans
 
 - Constat enquête : connaissent les standards et ont déjà mis en place des politiques de sécurité
 - Rôle proposé : Security Champions, le référent sécurité de chaque équipe
-- Recommandation : analyse des menaces (STRIDE) + animation des revues de code sécurité
+- Recommandation : spécialisation en analyse des menaces (STRIDE) + animation des revues de code
 - Ateliers : pipeline DevSecOps (mois 2–3) + analyse des menaces et revue de code (mois 3)
 - Condition : environ 10 % de temps dédié, reconnu officiellement par la direction
 
