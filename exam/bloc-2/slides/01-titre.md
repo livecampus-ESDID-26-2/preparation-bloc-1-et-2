@@ -11,5 +11,5 @@ SecureDev · MASIA Antoine
 ## Notes oral
 
 - Te présenter en consultant cybersécurité pour SecureDev.
-- Annoncer le fil : diagnostic → objectifs → référentiel → failles → automatisation → veille → compétences → planning → RGAA.
+- Annoncer le fil : diagnostic → objectifs → référentiel → failles → automatisation → veille → compétences → planning → RGAA → budget.
 - Rappeler les 3 entrées du sujet : enquête, cartographie, audit.

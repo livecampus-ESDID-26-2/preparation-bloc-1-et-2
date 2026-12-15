@@ -16,6 +16,13 @@ footer: Objectifs proportionnés à A/B/C, sponsorisés par la direction.
 ## Notes oral
 
 - C6 = formaliser les objectifs SecureDev, pas un PDF générique.
+- Rôles des acteurs :
+  - Direction : valide la politique, donne le budget et le temps de formation ;
+  - RSSI : écrit et fait appliquer la politique, signe les exceptions, suit les indicateurs ;
+  - CTO : choisit les outils et fait intégrer les contrôles dans le pipeline ;
+  - Lead Devs : appliquent le référentiel dans leur équipe, font les revues de code, décident du Go / No-Go avec les Champions ;
+  - PO : ajoute les exigences de sécurité dans les user stories et priorise les corrections dans le backlog ;
+  - RH : organisent les formations et l'onboarding, avec le référent handicap.
 - S'appuyer sur les procédures existantes : processus de développement et de MEP, SonarQube déjà connu des intermédiaires, rapport d'audit.
 - Citer MFA et SQLi comme déclencheurs de la politique (issus de l'audit).
 - Délais de correction = les SLA : 48 h pour la SQLi (critique), 7 jours pour le MFA (élevé), 30 jours pour les droits (moyen).

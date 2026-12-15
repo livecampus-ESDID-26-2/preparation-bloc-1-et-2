@@ -47,6 +47,15 @@ Pour ne pas transmettre l'information uniquement par la couleur : c'est une règ
 
 Les règles officielles qui disent **comment** SecureDev développe et exploite ses apps de façon sécurisée (qui décide, quoi obligatoire, quels délais, quelles exceptions).
 
+### Qui fait quoi parmi les acteurs ?
+
+- **Direction** : valide la politique, donne le budget et le temps de formation.
+- **RSSI** : écrit et fait appliquer la politique, signe les exceptions, suit les indicateurs.
+- **CTO** : choisit les outils et fait intégrer les contrôles dans le pipeline.
+- **Lead Devs** : appliquent le référentiel dans leur équipe, font les revues de code, décident du Go / No-Go avec les Champions.
+- **PO** : ajoute les exigences de sécurité dans les user stories et priorise les corrections dans le backlog.
+- **RH** : organisent les formations et l'onboarding, avec le référent handicap.
+
 ### Pourquoi des délais de correction 2 jours / 1 semaine / 1 mois ?
 
 Pour rendre la remédiation **mesurable**. Critique (SQLi) = 48 h ; Élevée (MFA) = 7 j ; Moyenne = 30 j.
@@ -102,6 +111,10 @@ C'est une règle **préventive** : sans tests automatisés (faille 4 de l'audit)
 ### Pourquoi interdire d'envoyer des secrets ou des données à une IA ?
 
 Ce qu'on envoie à un assistant IA (ChatGPT, Copilot, agent de code) part sur les **serveurs d'un fournisseur externe** : il peut être conservé, journalisé, voire servir à entraîner le modèle. Pour des données clients, c'est un transfert de données personnelles à un tiers, encadré par le **RGPD**.
+
+### Et le code généré par une IA ?
+
+Il passe **la même revue humaine et les mêmes analyses** (SAST, SCA) que le reste : il peut contenir une injection SQL ou un contrôle d'accès oublié. Les bibliothèques qu'une IA propose sont vérifiées avant l'ajout, à cause du **slopsquatting** : l'IA invente parfois un nom de paquet qui n'existe pas, et des attaquants publient ensuite un paquet piégé sous ce nom.
 
 ### Comment l'appliquer concrètement ?
 

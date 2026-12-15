@@ -26,6 +26,14 @@ Schéma annexe 3 : A ↔ API B (données clients, contrôle d'accès + validatio
 ### Slide 4 — Objectifs / politique (C6)
 Objectifs CID sur données clients & API. Acteurs Direction/RSSI/CTO/Devs/PO/RH. Délais de correction 2 jours / 1 semaine / 1 mois (= SLA). Exceptions 1 mois max avec protection temporaire. Revue annuelle (= PDCA, maturité SAMM). S'appuie sur l'existant (processus de dév/MEP, SonarQube, audit).
 
+Rôles des acteurs :
+- **Direction** : valide la politique, donne le budget et le temps de formation.
+- **RSSI** : écrit et fait appliquer la politique, signe les exceptions, suit les indicateurs.
+- **CTO** : choisit les outils et fait intégrer les contrôles dans le pipeline.
+- **Lead Devs** : appliquent le référentiel dans leur équipe, font les revues de code, décident du Go / No-Go avec les Champions.
+- **PO** : ajoute les exigences de sécurité dans les user stories et priorise les corrections dans le backlog.
+- **RH** : organisent les formations et l'onboarding, avec le référent handicap.
+
 ### Slide 5 — Référentiel (C7)
 6 familles : injections, accès serveur, auth/MFA, secrets, erreurs/logs, composants (frameworks/ORM maintenus, libs validées, IdP). Source de vérité = wiki Git.
 
@@ -36,7 +44,7 @@ Même format partout : faille ou app SecureDev concernée · outil qui vérifie 
 - **8 Auth & sessions** : MFA via IdP, Argon2id/bcrypt, cookie HttpOnly/Secure/SameSite. MFA admin absent. A07:2025.
 - **9 Secrets** : coffre / secrets CI, un secret par environnement, Gitleaks. Règle préventive (l'audit ne cite pas de fuite). **Jamais de secret, de .env ni de données clients envoyés à un assistant IA** : fichiers sensibles exclus (.cursorignore, exclusions Copilot), données fictives, outils IA validés uniquement.
 - **10 Erreurs & logs** : message générique, logs sécu sans données sensibles, échec sécurisé. Surveillance C ↔ B. A09 / A10:2025.
-- **11 Composants** : frameworks/IdP éprouvés, vérif avant ajout, SCA + Trivy + SBOM. A03:2025.
+- **11 Composants** : frameworks/IdP éprouvés, vérif avant ajout, SCA + Trivy + SBOM. A03:2025. Code proposé par une IA = relu et testé comme tout code ; paquet suggéré par l'IA vérifié avant l'ajout (slopsquatting).
 
 ### Slide 12 — Remédiation
 Lire chaque ligne : faille → où + délai → correctif → règle qui l'empêche de revenir → test qui le vérifie.
